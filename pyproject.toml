@@ -16,6 +16,7 @@ dependencies = ["numpy>=2.0,<3", "soundfile==0.14.0"]
 Homepage = "https://github.com/rioriost/vp-manager"
 Repository = "https://github.com/rioriost/vp-manager"
 Issues = "https://github.com/rioriost/vp-manager/issues"
+Changelog = "https://github.com/rioriost/vp-manager/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
 asr = ["mlx-whisper==0.4.3; sys_platform == 'darwin'"]
