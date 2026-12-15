@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "vp-manager"
-version = "0.1.2"
+version = "0.1.3"
 description = "Resumable local VOICEPEAK narration production with agent decisions"
 readme = "README.md"
 license = "MIT"
@@ -36,11 +36,33 @@ line-length = 110
 
 [tool.uv]
 environments = ["sys_platform == 'darwin'"]
+constraint-dependencies = [
+  "certifi>=2026.10.18",
+  "filelock>=4.3.0",
+  "setuptools>=84.1.0",
+]
 
 [[tool.uv.index]]
 url = "https://pypi.org/simple"
 default = true
 
+[tool.hatch.build.targets.sdist]
+only-include = [
+  ".agents",
+  ".gitignore",
+  "CHANGELOG.md",
+  "LICENSE",
+  "README.md",
+  "THIRD_PARTY_NOTICES.md",
+  "docs",
+  "packaging",
+  "plugins",
+  "pyproject.toml",
+  "scripts",
+  "src",
+  "tests",
+  "uv.lock",
+]
 
 [tool.hatch.build.targets.wheel.force-include]
 "plugins/voicepeak-production" = "vp_manager/bundled/voicepeak-production"

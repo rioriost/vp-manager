@@ -4,9 +4,9 @@ class VpManager < Formula
 
   desc "Resumable VOICEPEAK narration and timed presentation video production"
   homepage "https://github.com/rioriost/vp-manager"
-  url "https://github.com/rioriost/vp-manager/releases/download/v0.1.2/vp_manager-0.1.2-py3-none-any.whl", using: :nounzip
-  version "0.1.2"
-  sha256 "556a3c763106a7ad9bd6beb4bb64a3459b2fb47fc641fddf27f01f306f41105c"
+  url "https://github.com/rioriost/vp-manager/releases/download/v0.1.3/vp_manager-0.1.3-py3-none-any.whl", using: :nounzip
+  version "0.1.3"
+  sha256 "b0b6d014ec8ffd3a21c5fce67981462a6ccd4ffceae8a653f6dc41a24ea088aa"
   license "MIT"
   version_scheme 1
 
@@ -31,8 +31,8 @@ class VpManager < Formula
   end
 
   resource "certifi" do
-    url "https://files.pythonhosted.org/packages/0b/a7/71ac2cff56fec219ed242bb11b8efb69fcc4bec75db06fb7bfe35de520e6/certifi-2026.7.22-py3-none-any.whl", using: :nounzip
-    sha256 "62f22742b58a1a33014a2b6b706588a8d7e2a88ae7bd1a6ebe8c992928483775"
+    url "https://files.pythonhosted.org/packages/6d/39/5eec3296860b94ac20bb8ed807725b88f6adfab3f343df592afd975f5f86/certifi-2026.11.20-py3-none-any.whl", using: :nounzip
+    sha256 "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f"
   end
 
   resource "cffi" do
@@ -51,8 +51,8 @@ class VpManager < Formula
   end
 
   resource "filelock" do
-    url "https://files.pythonhosted.org/packages/7a/6d/db8b86e168fef0cf904737e275bccb683558088ef971e92d3b41ce980699/filelock-4.0.3-py3-none-any.whl", using: :nounzip
-    sha256 "30cd166e2aee2c7534ce2c33c6367c4cd051b8368e20e2c4eb0c34f699bacfab"
+    url "https://files.pythonhosted.org/packages/89/27/26e0ff3ad56081f0b33527ca308ff7ca75bbb6783013f63ba4f1f6cfa894/filelock-4.3.3-py3-none-any.whl", using: :nounzip
+    sha256 "a03c1dac54ffe24bd0e8478b37aa19d8f89186a9ccc90e2acac88ad809deb3b3"
   end
 
   resource "fsspec" do
@@ -177,8 +177,8 @@ class VpManager < Formula
   end
 
   resource "setuptools" do
-    url "https://files.pythonhosted.org/packages/95/9c/c510029fc6ef33a6275cd2c5d3cecd6613dfd6aa401d57c54f1c18852ccf/setuptools-84.0.0-py3-none-any.whl", using: :nounzip
-    sha256 "51a52592b3b99e102b609654876bd65f19f999935166d1352678931132b0c670"
+    url "https://files.pythonhosted.org/packages/ef/55/6dc6d6bb953bdfc52519a0059592c52b6e3b8ad51cf8256dffceb55b0610/setuptools-84.2.1-py3-none-any.whl", using: :nounzip
+    sha256 "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2"
   end
 
   resource "soundfile" do
