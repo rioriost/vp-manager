@@ -25,7 +25,12 @@ from .lexicon import dictionary_hash, engine_after, engine_before
 
 DEFAULT_EXECUTABLE = Path("/Applications/VOICEPEAK.app/Contents/MacOS/voicepeak")
 DEFAULT_SETTINGS = Path.home() / "Library/Application Support/Dreamtonics/Voicepeak/settings"
-LOCK_PATH = Path.home() / ".local/state/vp-manager/engine.lock"
+# Source checkouts keep the lock at the project root, regardless of the caller's
+# working directory. Installed packages use the directory where they are run.
+_PROJECT_ROOT = Path(__file__).resolve().parents[2]
+LOCK_PATH = (
+    _PROJECT_ROOT if (_PROJECT_ROOT / "src/vp_manager").is_dir() else Path.cwd()
+) / "engine.lock"
 _SESSION: ContextVar[bool] = ContextVar("engine_session", default=False)
 VoicepeakError = VPError
 

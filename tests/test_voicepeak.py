@@ -321,3 +321,25 @@ def test_launch_error_is_structured_with_fresh_diagnostics(engine, tmp_path, mon
     assert engine.last_diagnostics["exit_code"] is None
     assert engine.last_diagnostics["stderr_tail"] == ""
     assert not list(tmp_path.glob(".vp-render-*"))
+
+
+def test_default_lock_path_uses_project_root_or_cwd(tmp_path):
+    project_root = os.path.realpath(os.path.join(os.path.dirname(__file__), ".."))
+    assert str(voicepeak.LOCK_PATH) == os.path.join(project_root, "engine.lock")
+    site_pkg = tmp_path / "lib/python3.12/site-packages/vp_manager"
+    site_pkg.mkdir(parents=True)
+    for name in ("__init__.py", "common.py", "lexicon.py", "voicepeak.py"):
+        (site_pkg / name).write_bytes((voicepeak._PROJECT_ROOT / "src/vp_manager" / name).read_bytes())
+    workdir = tmp_path / "workspace"
+    workdir.mkdir()
+    env = {**os.environ, "PYTHONPATH": str(site_pkg.parent)}
+    result = subprocess.run(
+        [sys.executable, "-c", "import vp_manager.voicepeak as v; print(v.LOCK_PATH)"],
+        cwd=workdir,
+        env=env,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    assert os.path.realpath(result.stdout.strip()) == os.path.realpath(workdir / "engine.lock")
+
